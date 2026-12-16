@@ -1,26 +1,27 @@
 # Tri-city rail accessibility
 
-Code, data and geographic figures for **Rail Network Change and the Geography of Metropolitan Accessibility Gains**.
+Code, derived data and geographic figures for **Rail Network Change and the Geography of Accessibility Gains: Evidence from Guangzhou, Foshan and Dongguan**.
 
-Shuxin JIN and Di WANG. Corresponding author: Di WANG, cea_wangd@ujn.edu.cn.
-Prepared for submission to *Land*. This repository does not imply publication or acceptance. The unpublished manuscript and internal manuscript-review reports are not included.
+Shuxin JIN and Di WANG. Correspondence to Di WANG (cea_wangd@ujn.edu.cn).
 
-## Current Land presentation
+## Reproducing the study
 
-The `v1.1.0` update supplies the current six main figures, supplementary atlases,
-editable SVG files and portable Python plotting sources in
-[`Presentation/Land`](Presentation/Land/README.md). Download the matching
-`Land_Presentation_v1.1.0.zip` attachment from the
-[versioned release](https://github.com/winnieks7/tri-city-rail-accessibility/releases/tag/v1.1.0)
-and extract it into the repository root. The analysis outputs and original
-`v1.0.0` materials are unchanged. The legacy mapping below applies only to the
-17 September presentation; use the Land README for current numbering.
+Use the [v1.1.0 baseline](https://github.com/winnieks7/tri-city-rail-accessibility/releases/tag/v1.1.0) together with the [v1.2.0 analysis archive](https://github.com/winnieks7/tri-city-rail-accessibility/releases/tag/v1.2.0). The baseline contains the original event allocations. The second download adds walking and time-decay sensitivity tests, the 2020 construction-order comparison, population scenarios and annual changes in station coverage. It also includes the local gains and losses for P29 and updated figure materials.
+
+1. Start with a clean copy of the **v1.1.0 source code** and run `python3 Codes/release/unpack_data.py` from its root to unpack the four data bundles.
+2. For the earlier figure sources, extract `Land_Presentation_v1.1.0.zip` from the same release into the repository root. The [presentation guide](Presentation/Land/README.md) uses the numbering from that version.
+3. Download **`Revision_Analysis_Materials.zip`** from the assets of **v1.2.0**. Extract its contents into the same working copy, preserving paths. The automatic source archives on the release page do not contain this attachment.
+4. Follow `README_REVISION.md` in the extracted archive. It lists the Python 3.12 dependencies and the commands for regenerating summary tables from saved results. Use a separate working copy for any regeneration.
+
+The SHA-256 digest of `Revision_Analysis_Materials.zip` is `4713ee061edfcaef8de9bbcfd57f9f043da5aad9fb803da52e2dde59dbe04231`. Its `REVISION_FILE_MANIFEST.json` records the checksums of the 145 accompanying files. Source details for the additional population and transport data appear in `Data/metadata/revision_land_r1/source_links.md`.
+
+The new figure files cover Figures 1, 3, 5 and 6 and Supplementary Figures S1–S3 and S8. Figure numbers in the older guides refer to their respective versions. Map regeneration requires separately obtained GADM boundaries.
 
 ## What the study measures
 
-The study allocates annual standardized accessibility change among 29 rail-event packages using exact within-year, cell-level Shapley values. It distinguishes total population opportunity, opportunity outside the origin municipality, and 15-minute walking access to an active station. Guangzhou, Foshan and Dongguan are the origin cities; the destination inventory covers nine mainland Greater Bay Area cities.
+The study allocates annual standardised accessibility change among 29 rail-event packages using exact within-year, cell-level Shapley values. It distinguishes total population opportunity, opportunity outside the origin municipality, and 15-minute walking access to an active station. Guangzhou, Foshan and Dongguan are the origin cities; the destination inventory covers nine mainland Greater Bay Area cities.
 
-The reference analysis uses a fixed 2023 WorldPop opportunity surface, fixed geometry inputs and common service parameters. It describes network counterfactuals, not observed historical journey times, ridership or causal project effects. There are 50,607 valid origins and 265 missing-snap origins. The 2017 baseline and seven event years comprise 196 within-year coalition states.
+The reference analysis uses a fixed 2023 WorldPop opportunity surface, fixed geometry inputs and common service parameters. It measures potential accessibility under standardised travel assumptions. There are 50,607 valid origins and 265 missing-snap origins. The 2017 baseline and seven event years comprise 196 within-year coalition states.
 
 ## Repository contents
 
@@ -28,15 +29,15 @@ The reference analysis uses a fixed 2023 WorldPop opportunity surface, fixed geo
 - `DataBundles/`: four ZIP files containing numerical outputs, frozen routing inputs and rendered figures. Extract them **into the repository root** before running the scripts.
 - `Data/metadata/`: source URLs, versions and processing provenance. Raw third-party products and archived source webpages are not uploaded.
 - `Results/`: machine-readable tables, figure source values and selected numerical records.
-- `Figures/transport/source/`: legacy figure generators and editable Graphviz source. Legacy SVG/PDF figures are in `DataBundles/figures-and-table-binaries.zip`, preserving their `Figures/transport/` paths. Current Land materials are under `Presentation/Land/`.
+- `Figures/transport/source/`: legacy figure generators and editable Graphviz source. Legacy SVG/PDF figures are in `DataBundles/figures-and-table-binaries.zip`, preserving their `Figures/transport/` paths. The v1.1.0 figure sources are under `Presentation/Land/`.
 - `Environment/`: recorded dependency versions and system tools.
 - `Docs/`: reproduction instructions, variables, provenance and licensing boundaries.
 - `FILE_MANIFEST.csv`: original and public-copy hashes for the curated source files. Data-file entries refer to files inside the bundles.
 
-## Start here
+## Reproducing the baseline summaries
 
 ```bash
-git clone https://github.com/winnieks7/tri-city-rail-accessibility.git
+git clone --branch v1.1.0 --single-branch https://github.com/winnieks7/tri-city-rail-accessibility.git
 cd tri-city-rail-accessibility
 python3 Codes/release/unpack_data.py
 python3 -m venv .venv
@@ -49,7 +50,7 @@ The final command reconstructs summaries from retained cell outputs. It does **n
 
 The public-copy derived-summary replay passed on 17 September 2026. The maximum event/stratum difference from retained reference summaries was approximately `1.82e-12`; see `Docs/DERIVED_REPLAY_RECEIPT.json`. This checks summaries, not a full routing/Shapley regeneration.
 
-The repository includes frozen inputs for a separate reference replay. No new routing or Shapley run was performed to prepare this release. Historical accessibility values for each individual coalition were not retained; the retained outputs are annual endpoint surfaces, event allocations, summaries and consistency diagnostics. Internal consistency is not external validation.
+The baseline archive retains annual endpoint surfaces, event allocations, summaries and consistency diagnostics. The extra scenario files in the v1.2.0 attachment also include coalition values for the sensitivity analyses.
 
 ## Legacy paper-to-file mapping (17 September 2026)
 
@@ -78,7 +79,7 @@ GADM boundary datasets are **not redistributed**. The supplied grid consists of 
 
 ## Citation and version
 
-Please cite the repository authors, title, release version and URL; see `CITATION.cff`. Version `v1.0.0` is the initial public research-materials release; `v1.1.0` adds the Land presentation without changing the scientific results. No article DOI or repository DOI has been assigned in this deposit. GitHub provides the access route; a separately archived DOI can be added later without changing the frozen scientific results.
+Please cite Shuxin JIN and Di WANG, the study title and the releases used. See `CITATION.cff`. The initial materials are preserved at `v1.0.0`. Release `v1.1.0` adds the baseline Land figure collection. Release `v1.2.0` supplies the extended analyses and revised figures as a separate download.
 
 ## License
 
